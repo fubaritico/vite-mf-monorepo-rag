@@ -15,6 +15,25 @@ Allow Claude Code, when working in the Next.js project, to find legacy code and 
 | Orchestration | Local MCP server |
 | Language | TypeScript |
 
+## Prerequisites
+
+### Ollama
+
+Ollama must be running locally for embedding generation.
+
+1. Download and install from [ollama.com](https://ollama.com)
+2. Pull the embedding model:
+```bash
+ollama pull nomic-embed-text
+```
+
+3. Verify it is available:
+```bash
+ollama list
+```
+
+Ollama must be running in the background before executing any indexing or retrieval script.
+
 ## Structure
 ```
 src/
