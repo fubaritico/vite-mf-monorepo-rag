@@ -37,10 +37,13 @@ Ollama must be running in the background before executing any indexing or retrie
 ## Structure
 ```
 src/
-  index.ts        # entry point
-  indexer/        # legacy indexing scripts
-  retriever/      # semantic recall logic
-  mcp/            # MCP server exposing recall() to Claude Code
+  indexer/
+    index.ts      # indexing pipeline entry point
+    walk.ts       # recursive file walker with ignore rules
+    classify.ts   # classifies files as app or package
+    chunk.ts      # splits large files into overlapping chunks
+  retriever/      # semantic recall logic (session 4)
+  mcp/            # MCP server exposing recall() to Claude Code (session 4)
 ```
 
 ## Indexed projects
@@ -48,15 +51,29 @@ src/
 - **Legacy** (`vite-mf-monorepo`) — only project indexed in MongoDB
 - **Next** (`nextjs-multizone-tmdb`) — read live by Claude Code, not indexed
 
+## Indexing rules
+
+**Indexed:** `.ts`, `.tsx`, `.md` — source files and config files
+
+**Ignored:** `node_modules`, `dist`, `__mf__temp`, `.netlify`, `scripts/`, `*.test.ts`, `*.spec.ts`, `*.d.ts`, `*.css`, `*.json`, `*.sh`, `.env*`, `vitest.config.ts`, `vitest.setup.ts`
+
 ## Setup
 ```bash
 pnpm install
-cp .env.example .env  # fill in MONGODB_URI
+cp .env.example .env  # fill in MONGODB_URI and LEGACY_PATH
 ```
+
+## Environment variables
+
+| Variable | Description |
+|---|---|
+| `MONGODB_URI` | MongoDB Atlas connection string |
+| `LEGACY_PATH` | Absolute path to the `vite-mf-monorepo` root |
 
 ## Scripts
 ```bash
-pnpm dev          # run index.ts
+pnpm dev          # run src/index.ts
+pnpm index        # run the full legacy indexing pipeline
 pnpm build        # compile TypeScript
 pnpm lint         # ESLint
 pnpm type-check   # type check without compilation
@@ -66,9 +83,9 @@ pnpm type-check   # type check without compilation
 
 - [x] Session 1 — MongoDB Atlas setup
 - [x] Session 2 — Vector Search index + project init
-- [ ] Session 3 — Full legacy indexing script
+- [x] Session 3 — Full legacy indexing pipeline (349 files, 788 chunks)
 - [ ] Session 4 — MCP server exposing `recall()` to Claude Code
 
 ## Re-indexing
 
-Manual — triggered by the user when the legacy codebase changes.
+Manual — run `pnpm index` when the legacy codebase changes.
