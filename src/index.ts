@@ -1,7 +1,8 @@
-import { MongoClient } from 'mongodb'
-import ollama from 'ollama'
 import fs from 'node:fs/promises'
 import path from 'node:path'
+
+import { MongoClient } from 'mongodb'
+import ollama from 'ollama'
 import 'dotenv/config'
 
 const MONGODB_URI = process.env.MONGODB_URI!

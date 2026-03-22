@@ -1,11 +1,13 @@
 import 'dotenv/config'
-import { MongoClient } from 'mongodb'
-import ollama from 'ollama'
 import fs from 'node:fs/promises'
 import path from 'node:path'
-import { walk } from './walk.js'
-import { classify } from './classify.js'
+
+import { MongoClient } from 'mongodb'
+import ollama from 'ollama'
+
 import { chunk } from './chunk.js'
+import { classify } from './classify.js'
+import { walk } from './walk.js'
 
 const MONGODB_URI = process.env.MONGODB_URI!
 const LEGACY_PATH = process.env.LEGACY_PATH!
